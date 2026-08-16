@@ -1,0 +1,213 @@
+/* My Membership Page Styles */
+.membership-dashboard {
+  --purple: #7C3AED;
+  --purple-dark: #6D28D9;
+  --blue: #2563EB;
+  --blue-light: #EFF6FF;
+  --green: #16A34A;
+  --red: #DC2626;
+  --text-dark: #111827;
+  --text-mid: #374151;
+  --text-light: #6B7280;
+  --text-faint: #9CA3AF;
+  --border: #E5E7EB;
+  --bg: #F3F4F6;
+  --card-bg: #FFFFFF;
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+.membership-dashboard .topnav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 32px;
+}
+
+.membership-dashboard .topnav-left {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  justify-self: start;
+}
+
+.membership-dashboard .topnav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-self: end;
+}
+
+.membership-dashboard .icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+
+.membership-dashboard .avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.membership-dashboard .page-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 32px 60px;
+}
+
+.membership-dashboard .page-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.membership-dashboard .page-subtitle {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 28px;
+}
+
+.membership-dashboard .card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 32px 32px;
+}
+
+.membership-dashboard .plan-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+
+.membership-dashboard .plan-title .divider-pipe {
+  color: var(--text-faint);
+  font-weight: 400;
+  margin: 0 6px;
+}
+
+.membership-dashboard .btn-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.membership-dashboard .btn-upgrade {
+  background: var(--purple);
+  color: #fff;
+  border-radius: 6px;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.membership-dashboard .btn-upgrade:hover {
+  background: var(--purple-dark);
+}
+
+.membership-dashboard .btn-cancel {
+  background: var(--blue-light);
+  color: var(--blue);
+  border-radius: 6px;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.membership-dashboard .btn-cancel:hover {
+  background: #DBEAFE;
+}
+
+.membership-dashboard .info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.membership-dashboard .info-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.membership-dashboard .info-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.membership-dashboard .status-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.membership-dashboard .status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+}
+
+.membership-dashboard .status-value span.label {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.membership-dashboard .sub-line {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 6px;
+}
+
+.membership-dashboard .sub-line .days-left {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.membership-dashboard hr.section-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 28px 0 24px;
+}
+
+.membership-dashboard .billing-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.membership-dashboard .billing-subtitle {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+
+@media (max-width: 720px) {
+  .membership-dashboard .info-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 20px;
+  }
+  .membership-dashboard .topnav {
+    grid-template-columns: auto 1fr auto;
+  }
+  .membership-dashboard .topnav-left {
+    gap: 16px;
+  }
+}

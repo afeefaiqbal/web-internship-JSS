@@ -1,0 +1,125 @@
+/* Membership2 (Premium Landing) Styles */
+.membership2-page {
+  --navy: #0b1220;
+  --navy-2: #0f1a2e;
+  --teal: #2dd4bf;
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --bg-light: #f7f9fc;
+  --card-blue: #dbe6fb;
+  --border: #e5e9f0;
+  --white: #ffffff;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(15, 23, 42, .06);
+}
+
+.membership2-page section {
+  padding: 80px 24px;
+}
+
+.membership2-page .container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.membership2-page .eyebrow {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: #eaf0ff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.membership2-page .eyebrow.on-dark {
+  color: var(--teal);
+  background: rgba(45, 212, 191, .12);
+  border: 1px solid rgba(45, 212, 191, .35);
+}
+
+.membership2-page .section-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+
+.membership2-page .section-sub {
+  text-align: center;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto 44px;
+}
+
+.membership2-page .head-wrap {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+/* FAQ Modal */
+.membership2-page .faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.membership2-page .faq-item {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 22px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.membership2-page .faq-item:hover {
+  border-color: var(--blue);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+.membership2-page .faq-item .arrow {
+  color: var(--blue);
+  font-size: 1.1rem;
+}
+
+.faq-modal-box {
+  background: #fff;
+  border-radius: 16px;
+  max-width: 480px;
+  width: 100%;
+  padding: 30px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.faq-modal-box h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: var(--text-dark);
+}
+
+.faq-modal-box p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .membership2-page .faq-grid {
+    grid-template-columns: 1fr;
+  }
+}
