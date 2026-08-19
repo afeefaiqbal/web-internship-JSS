@@ -11,7 +11,7 @@ const FreelancerProgram = () => {
   const [activeReviewIndex, setActiveReviewIndex] = useState(0);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   }, []);
 
   const toggleFaq = (idx) => {

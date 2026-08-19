@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useModal } from '../context/ModalContext';
+import { getCoverImage } from '../utils/coverImages';
 import '../styles/certificate.css';
 
 /* ========== SVG ICON PATHS (matches original HTML) ========== */
@@ -223,32 +224,35 @@ const Certificate = () => {
           <p className="cert-section__desc">Follow a recommended Course sequence built around a practical technology career direction.</p>
         </div>
         <div className="cert-grid cert-grid--3">
-          {filteredPrograms.map((prog, idx) => (
-            <article className="cert-card" key={idx} onClick={handleProgramClick(prog.title)} style={{ cursor: 'pointer' }}>
-              <div className={`cert-card__thumb cert-thumb--${prog.thumb}`}>
-                <span className="cert-badge">{prog.badge}</span>
-                <ThumbIcon type={prog.thumb} />
-              </div>
-              <div className="cert-card__body">
-                <h3>{prog.title}</h3>
-                <p>{prog.desc}</p>
-                <div className="cert-tags">
-                  {prog.tags.map((tag, i) => (
-                    <span className="cert-tag" key={i}>{tag}</span>
-                  ))}
+          {filteredPrograms.map((prog, idx) => {
+            const coverImg = getCoverImage(prog.thumb, prog.title);
+            return (
+              <article className="cert-card" key={idx} onClick={handleProgramClick(prog.title)} style={{ cursor: 'pointer' }}>
+                <div className={`cert-card__thumb cert-thumb--${prog.thumb}`}>
+                  <img src={coverImg} alt={prog.title} className="cert-cover-img" />
+                  <span className="cert-badge">{prog.badge}</span>
                 </div>
-                <div className="cert-card__foot">
-                  <span className="cert-meta">{prog.meta}</span>
-                  <a href="/program" className="cert-link-arrow" onClick={handleProgramClick(prog.title)}>Explore Program →</a>
+                <div className="cert-card__body">
+                  <h3>{prog.title}</h3>
+                  <p>{prog.desc}</p>
+                  <div className="cert-tags">
+                    {prog.tags.map((tag, i) => (
+                      <span className="cert-tag" key={i}>{tag}</span>
+                    ))}
+                  </div>
+                  <div className="cert-card__foot">
+                    <span className="cert-meta">{prog.meta}</span>
+                    <a href="/program" className="cert-link-arrow" onClick={handleProgramClick(prog.title)}>Explore Program →</a>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </section>
 
       {/* ================= TESTIMONIALS ================= */}
-      <section className="cert-section container">
+      <section className="cert-section cert-testimonials-section container">
         <div className="cert-testimonial__top">
           <div>
             <span className="cert-eyebrow">LEARNER EXPERIENCES</span>
@@ -310,34 +314,37 @@ const Certificate = () => {
         </div>
 
         <div className="cert-grid cert-grid--3">
-          {filteredCourses.map((course, idx) => (
-            <article className="cert-card cert-course-card" key={idx}>
-              <div className={`cert-card__thumb cert-thumb--${course.thumb}`}>
-                <ThumbIcon type={course.thumb} />
-              </div>
-              <div className="cert-course-card__body">
-                <div className="cert-course-card__top">
-                  <button className="cert-course-play" aria-label="Play course preview">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
-                  </button>
-                  <div className="cert-course-badges">
-                    {course.isFree && <span className="cert-course-badge cert-course-badge--free">Free Course</span>}
-                    {course.isNew && <span className="cert-course-badge cert-course-badge--newver">New version</span>}
-                  </div>
+          {filteredCourses.map((course, idx) => {
+            const coverImg = getCoverImage(course.thumb, course.title);
+            return (
+              <article className="cert-card cert-course-card" key={idx}>
+                <div className={`cert-card__thumb cert-thumb--${course.thumb}`}>
+                  <img src={coverImg} alt={course.title} className="cert-cover-img" />
                 </div>
-                <h3>{course.title}</h3>
-                <ul className="cert-course-checklist">
-                  {course.points.map((p, i) => (
-                    <li key={i}><CheckIcon />{p}</li>
-                  ))}
-                </ul>
-                <div className="cert-course-card__meta">{course.duration} · {course.lessons} Lessons</div>
-                <a href="#" className="btn cert-btn--course" onClick={handleOpenModal}>
-                  {course.isFree ? 'Watch Free Course' : 'View Course Details'} →
-                </a>
-              </div>
-            </article>
-          ))}
+                <div className="cert-course-card__body">
+                  <div className="cert-course-card__top">
+                    <button className="cert-course-play" aria-label="Play course preview">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                    </button>
+                    <div className="cert-course-badges">
+                      {course.isFree && <span className="cert-course-badge cert-course-badge--free">Free Course</span>}
+                      {course.isNew && <span className="cert-course-badge cert-course-badge--newver">New version</span>}
+                    </div>
+                  </div>
+                  <h3>{course.title}</h3>
+                  <ul className="cert-course-checklist">
+                    {course.points.map((p, i) => (
+                      <li key={i}><CheckIcon />{p}</li>
+                    ))}
+                  </ul>
+                  <div className="cert-course-card__meta">{course.duration} · {course.lessons} Lessons</div>
+                  <a href="#" className="btn cert-btn--course" onClick={handleOpenModal}>
+                    {course.isFree ? 'Watch Free Course' : 'View Course Details'} →
+                  </a>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 

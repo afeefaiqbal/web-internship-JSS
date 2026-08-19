@@ -13,7 +13,8 @@ const CoursesSection = () => {
       badges: [
         { text: 'Free Course', type: 'free' },
         { text: 'New version', type: 'new' }
-      ]
+      ],
+      thumb: 'itsupport'
     },
     {
       title: 'Modern IT Support Training: Part 2 | A+ (220-1101)',
@@ -22,31 +23,36 @@ const CoursesSection = () => {
       badges: [
         { text: 'Free Course', type: 'free' },
         { text: 'New version', type: 'new' }
-      ]
+      ],
+      thumb: 'itsupport'
     },
     {
       title: 'IT Support: Active Directory and Tech Skills',
       topics: ['Active Directory management', 'User and group configuration', 'Group policy implementation'],
       meta: '13 hours 0 min · 119 Lessons',
-      badges: [{ text: 'Free Course', type: 'free' }]
+      badges: [{ text: 'Free Course', type: 'free' }],
+      thumb: 'itsupport'
     },
     {
       title: 'IT Support: People Skills for IT Professionals',
       topics: ['Professional communication', 'Listening skills', 'Conflict resolution'],
       meta: '5 hours 0 min · 24 Lessons',
-      badges: [{ text: 'Free Course', type: 'free' }]
+      badges: [{ text: 'Free Course', type: 'free' }],
+      thumb: 'people'
     },
     {
       title: 'IT Support Resume, Applying for Jobs and Communities',
       topics: ['Resume Building', 'Job Search Strategies', 'Interview Preparation'],
       meta: '6 hours 0 min · 20 Lessons',
-      badges: [{ text: 'Free Course', type: 'free' }]
+      badges: [{ text: 'Free Course', type: 'free' }],
+      thumb: 'helpdesk'
     },
     {
       title: 'Advance IT Support | Modern Desktop Administrator',
       topics: ['Installing Windows 10', 'Upgrading to Windows 10', 'Configuring Windows updates'],
       meta: '25 hours 0 min · 490 Lessons',
-      badges: [{ text: 'Free Course', type: 'free' }]
+      badges: [{ text: 'Free Course', type: 'free' }],
+      thumb: 'desktop'
     }
   ];
 

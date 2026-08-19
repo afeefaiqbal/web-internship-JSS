@@ -940,7 +940,7 @@
 }
 
 .jss-program-page .screenshot-video-box {
-  background: linear-gradient(145deg, #2b384c 0%, #1a2536 100%);
+  background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
   border-radius: 14px;
   height: 240px;
   position: relative;
@@ -948,6 +948,27 @@
   align-items: center;
   justify-content: center;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+  overflow: hidden;
+}
+
+.jss-program-page .screenshot-video-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.35;
+  transition: transform 0.3s ease;
+}
+
+.jss-program-page .screenshot-video-box:hover::before {
+  transform: scale(1.05);
+}
+
+.jss-program-page .screenshot-video-box > * {
+  position: relative;
+  z-index: 1;
 }
 
 .jss-program-page .video-badge {

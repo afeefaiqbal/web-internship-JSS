@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useModal } from '../../context/ModalContext';
+import { getCoverImage } from '../../utils/coverImages';
 
 const ProgramCard = ({ title, desc, level, tags, meta, isPopular, badgeText, targetUrl }) => {
   const navigate = useNavigate();
@@ -25,14 +26,19 @@ const ProgramCard = ({ title, desc, level, tags, meta, isPopular, badgeText, tar
     openModal('referral');
   };
 
+  const coverImg = getCoverImage(null, title);
+
   return (
-    <div className={`prog-card ${isPopular ? 'popular' : ''}`} onClick={handleCardClick} style={{ cursor: 'pointer' }}>
-      {badgeText && (
-        <span className={`prog-badge ${isPopular ? 'popular' : 'plain'}`}>
-          {badgeText}
-        </span>
-      )}
-      <div className={`prog-icon ${isPopular ? 'gold-icon' : 'blue-icon'}`}>
+    <div className={`prog-card ${isPopular ? 'popular' : ''}`} onClick={handleCardClick} style={{ cursor: 'pointer', overflow: 'hidden' }}>
+      <div className="prog-cover" style={{ position: 'relative', height: '130px', width: 'calc(100% + 44px)', marginLeft: '-22px', marginTop: '-24px', marginBottom: '16px', overflow: 'hidden' }}>
+        <img src={coverImg} alt={title} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.3s ease' }} className="prog-cover-img" />
+        {badgeText && (
+          <span className={`prog-badge ${isPopular ? 'popular' : 'plain'}`} style={{ zIndex: 1 }}>
+            {badgeText}
+          </span>
+        )}
+      </div>
+      <div className={`prog-icon ${isPopular ? 'gold-icon' : 'blue-icon'}`} style={{ marginTop: '-36px', zIndex: 2, border: '3px solid #fff', position: 'relative' }}>
         {isPopular ? (
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2">
             <circle cx="12" cy="8" r="6" stroke="#d97706" fill="#fef3c7" />
@@ -45,7 +51,7 @@ const ProgramCard = ({ title, desc, level, tags, meta, isPopular, badgeText, tar
           </svg>
         )}
       </div>
-      <div className="prog-level-pill">{level}</div>
+      <div className="prog-level-pill" style={{ marginTop: '8px' }}>{level}</div>
       <h3>{title}</h3>
       <p className="desc">{desc}</p>
       <div className="prog-tags">

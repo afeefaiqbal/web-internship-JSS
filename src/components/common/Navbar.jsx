@@ -55,7 +55,7 @@ const Navbar = () => {
 
   return (
     <header className="navbar">
-      <Link to="/" className="brand" onClick={closeMobileNav}>
+      <Link to="/" className="brand" onClick={() => { closeMobileNav(); window.scrollTo(0, 0); }}>
         <img src={logoImg} alt="iTech4D Logo" className="logo-img" />
       </Link>
 

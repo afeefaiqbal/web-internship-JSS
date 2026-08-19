@@ -21,7 +21,7 @@ const Footer = () => {
     <footer className="footer">
       <div className="footer-grid">
         <div className="footer-brand">
-          <Link to="/" className="brand">
+          <Link to="/" className="brand" onClick={() => window.scrollTo(0, 0)}>
             <img src={logoImg} alt="iTech4D Logo" className="logo-img" />
           </Link>
           <p>Practical technology training designed for real-world IT roles and career growth.</p>

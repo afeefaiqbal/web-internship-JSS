@@ -21,7 +21,10 @@
 }
 
 /* ============ HERO ============ */
-.cert-hero-wrap { padding-top: 28px; }
+.cert-hero-wrap {
+  padding-top: 28px;
+  margin-bottom: 95px;
+}
 
 .cert-hero {
   background: linear-gradient(135deg, #0c2c52 0%, #1a4d86 100%);
@@ -102,12 +105,29 @@
 }
 
 /* ============ SECTIONS ============ */
-.cert-section { padding: 64px 24px 0; }
+.cert-section {
+  padding: 60px 24px 0;
+  margin-top: 95px;
+  margin-bottom: 95px;
+}
+
+#programs.cert-section {
+  margin-top: 145px !important;
+}
+
+.cert-testimonials-section {
+  margin-top: 145px !important;
+  margin-bottom: 145px !important;
+}
+
+#courses.cert-section {
+  margin-top: 135px;
+}
 
 .cert-section__head {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
   gap: 24px;
   margin-bottom: 30px;
   flex-wrap: wrap;
@@ -134,7 +154,11 @@
 }
 
 /* ============ GRID / CARDS ============ */
-.cert-grid { display: grid; gap: 22px; }
+.cert-grid {
+  display: grid;
+  gap: 22px;
+  align-items: stretch;
+}
 .cert-grid--3 { grid-template-columns: repeat(3, 1fr); }
 
 .cert-card {
@@ -146,6 +170,7 @@
   transition: transform .18s ease, box-shadow .18s ease;
   display: flex;
   flex-direction: column;
+  height: 100%;
 }
 
 .cert-card:hover {
@@ -178,6 +203,21 @@
   position: relative;
   z-index: 1;
   filter: drop-shadow(0 4px 10px rgba(0,0,0,0.25));
+}
+
+.cert-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  z-index: 0;
+  transition: transform 0.3s ease;
+}
+
+.cert-card:hover .cert-cover-img {
+  transform: scale(1.06);
 }
 
 .cert-badge {
@@ -275,6 +315,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+  flex: 1;
 }
 
 .cert-course-card__top {
@@ -357,6 +398,7 @@
   color: #8494a6;
   border-top: 1px solid #e4e9f0;
   padding-top: 12px;
+  margin-top: auto;
 }
 
 .cert-btn--course {
