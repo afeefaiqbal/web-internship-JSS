@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 import { useModal } from '../../context/ModalContext';
+import marcusImg from '../../assets/images/student_marcus.jpg';
+import aaliyahImg from '../../assets/images/student_aaliyah.jpg';
+import kunalImg from '../../assets/images/student_kunal.jpg';
 
 const TestimonialsSection = () => {
   const [currentTesti, setCurrentTesti] = useState(0);
@@ -10,6 +13,7 @@ const TestimonialsSection = () => {
     {
       name: 'Marcus Reyes',
       role: 'IT Support Learner',
+      image: marcusImg,
       course: 'Modern IT Support Training: Part 1 | A+ (220-1102)',
       rating: '5.0 rating',
       duration: '2:14',
@@ -19,6 +23,7 @@ const TestimonialsSection = () => {
     {
       name: 'Aaliyah Chen',
       role: 'Cybersecurity Analyst Learner',
+      image: aaliyahImg,
       course: 'Cybersecurity Analyst Certificate Program',
       rating: '5.0 rating',
       duration: '1:52',
@@ -28,6 +33,7 @@ const TestimonialsSection = () => {
     {
       name: 'Kunal Verma',
       role: 'Systems Engineer Learner',
+      image: kunalImg,
       course: 'Systems Engineer Certificate Program',
       rating: '4.9 rating',
       duration: '2:35',
@@ -71,6 +77,7 @@ const TestimonialsSection = () => {
           className="testi-video"
           onClick={() => showToast(`Playing testimonial: ${current.name}`)}
         >
+          {current.image && <img src={current.image} alt={current.name} />}
           <div className="overlay"></div>
           <span className="testi-tag">Student Testimonial</span>
           <div className="play-circle">▶</div>

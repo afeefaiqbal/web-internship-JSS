@@ -95,6 +95,26 @@ const Navbar = () => {
         >
           Membership
         </Link>
+        <div className="mobile-only-auth">
+          <button
+            className="mobile-login-link"
+            onClick={() => {
+              closeMobileNav();
+              openModal('referral');
+            }}
+          >
+            Log In
+          </button>
+          <button
+            className="mobile-register-btn"
+            onClick={() => {
+              closeMobileNav();
+              openModal('referral');
+            }}
+          >
+            Create Account
+          </button>
+        </div>
       </nav>
 
       <div className={`nav-right ${mobileOpen ? 'open' : ''}`}>

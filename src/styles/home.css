@@ -59,6 +59,10 @@
   color: var(--blue);
 }
 
+.mobile-only-auth {
+  display: none;
+}
+
 .nav-right {
   display: flex;
   gap: 12px;
@@ -218,23 +222,70 @@
 
 .orbit-ring {
   position: absolute;
-  width: 340px;
-  height: 340px;
-  border: 1.5px dashed #cbd5e1;
   border-radius: 50%;
+  pointer-events: none;
 }
 
-.hub-center {
-  width: 140px;
-  height: 140px;
+.orbit-ring-inner {
+  width: 240px;
+  height: 240px;
+  border: 1.2px solid rgba(30, 63, 168, 0.15);
+}
+
+.orbit-ring-mid {
+  width: 340px;
+  height: 340px;
+  border: 1.5px dashed rgba(30, 63, 168, 0.25);
+}
+
+.orbit-ring-outer {
+  width: 420px;
+  height: 420px;
+  border: 1.2px dotted rgba(30, 63, 168, 0.2);
+}
+
+/* Decorative floating dots with halos */
+.deco-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #0284c7;
   border-radius: 50%;
-  background: var(--blue);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.deco-dot::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: rgba(2, 132, 199, 0.18);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(2, 132, 199, 0.3);
+}
+
+.dot-1 { transform: rotate(-100deg) translate(170px); }
+.dot-2 { transform: rotate(-65deg) translate(210px); }
+.dot-3 { transform: rotate(-15deg) translate(170px); }
+.dot-4 { transform: rotate(35deg) translate(210px); }
+.dot-5 { transform: rotate(115deg) translate(120px); }
+.dot-6 { transform: rotate(160deg) translate(170px); }
+
+.hub-center {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e40af, #1d4ed8);
   color: #fff;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 0 8px rgba(47, 95, 224, 0.14), 0 24px 50px rgba(30, 63, 168, 0.4);
+  box-shadow: 0 0 0 10px rgba(30, 63, 168, 0.08), 0 20px 40px rgba(30, 63, 168, 0.3);
   border: 3px solid #fff;
   z-index: 3;
   cursor: pointer;
@@ -246,16 +297,9 @@
 }
 
 .hub-center .jss {
-  font-size: 22px;
+  font-size: 28px;
   font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.hub-center .sub {
-  font-size: 8.5px;
-  letter-spacing: 1px;
-  opacity: 0.9;
-  margin-top: 3px;
+  letter-spacing: 0.5px;
 }
 
 .orbit-rotator {
@@ -283,25 +327,34 @@
   left: 0;
   background: #fff;
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 8px 12px;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #334155;
+  border-radius: 20px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
   display: flex;
   align-items: center;
-  gap: 6px;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
   cursor: pointer;
   animation: orbitCounterSpin 26s linear infinite;
+  white-space: nowrap;
 }
 
 .orbit-node:hover {
-  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
 }
 
 .orbit-node .ic {
-  color: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #1e3fa8;
+}
+
+.orbit-icon {
+  width: 15px;
+  height: 15px;
 }
 
 @keyframes orbitSpin {
@@ -319,32 +372,41 @@
   animation-play-state: paused;
 }
 
-.path-card {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px 18px;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+.hero-visual-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  width: 100%;
+}
+
+.path-card-new {
   text-align: center;
-  white-space: nowrap;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
 }
 
-.path-card .tag {
-  font-size: 9.5px;
+.path-card-new h3 {
+  font-size: 19px;
   font-weight: 700;
-  color: var(--blue);
-  letter-spacing: 0.5px;
+  color: #0f2d6b;
+  margin: 0 0 6px 0;
 }
 
-.path-card .flow {
-  font-size: 12px;
-  font-weight: 600;
-  color: #334155;
-  margin-top: 3px;
+.path-card-new p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0 0 8px 0;
+}
+
+.path-card-new .flow {
+  font-size: 14px;
+  color: #475569;
+  font-weight: 500;
 }
 
 /* STAT BAR */
@@ -2109,7 +2171,7 @@
 }
 
 @media(max-width: 860px) {
-  .navbar { padding: 14px 20px; position: relative; }
+  .navbar { padding: 14px 20px; position: sticky; top: 0; }
   .nav-toggle { display: flex; }
   .nav-links {
     position: absolute;
@@ -2148,7 +2210,7 @@
 
 @media(max-width: 1000px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-visual { display: none; }
+  .hero-visual-container { display: none; }
   .testi-grid { grid-template-columns: 1fr; }
   .process-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -2227,4 +2289,70 @@
   .hero-stat .num { font-size: 16px; }
   .hero-stat .label { font-size: 10px; }
   .section-head h2 { font-size: 21px; }
+}
+
+@media (max-width: 520px) {
+  .nav-right {
+    display: none !important;
+  }
+  
+  .nav-links.open {
+    max-height: 480px !important;
+    overflow-y: auto;
+  }
+  
+  .nav-links a {
+    text-align: center;
+    justify-content: center;
+    border-top: none !important;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    width: 100%;
+    display: block;
+  }
+  
+  .mobile-only-auth {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    width: 100%;
+    border-top: none;
+  }
+  
+  .mobile-login-link {
+    background: none;
+    border: none;
+    outline: none;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #1e3fa8;
+    padding: 10px;
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  
+  .mobile-register-btn {
+    background: #1e3fa8;
+    color: #fff;
+    border: none;
+    outline: none;
+    border-radius: 99px;
+    padding: 12px 28px;
+    font-size: 14.5px;
+    font-weight: 600;
+    width: 100%;
+    max-width: 220px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(30, 63, 168, 0.2);
+    font-family: inherit;
+  }
+  
+  .mobile-register-btn:hover {
+    background: #152d7c;
+  }
 }
