@@ -78,7 +78,7 @@ const CoursesSection = () => {
         <button
           className="btn btn-blue"
           style={{ padding: '11px 22px' }}
-          onClick={() => navigate('/https://www.jobskillshare.org/certificate-program/')}
+          onClick={() => navigate('certificate#courses')}
         >
           View All Individual Courses →
         </button>
