@@ -27,46 +27,28 @@ const Footer = () => {
           <p>Practical technology training designed for real-world IT roles and career growth.</p>
           <p className="bold">Build Job-Ready IT Skills</p>
           <div className="social-row">
+
             <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                showToast('Opening YouTube…');
-              }}
+              href="https://www.youtube.com/c/JOBSkillSharesite"
               aria-label="YouTube"
             >
               ▶
             </a>
             <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                showToast('Opening Facebook…');
-              }}
+              href="https://www.facebook.com/jobskillshare.org/"
               aria-label="Facebook"
             >
               f
             </a>
+
             <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                showToast('Opening LinkedIn…');
-              }}
+              href="https://www.linkedin.com/company/dmvitsolutions/"
               aria-label="LinkedIn"
             >
               in
             </a>
-            <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                showToast('Opening Discord…');
-              }}
-              aria-label="Discord"
-            >
-              💬
-            </a>
+
+
           </div>
         </div>
 

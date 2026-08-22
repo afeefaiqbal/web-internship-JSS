@@ -2,6 +2,9 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useModal } from '../context/ModalContext';
 import { getCoverImage } from '../utils/coverImages';
+import marcusImg from '../assets/images/student_marcus.jpg';
+import aaliyahImg from '../assets/images/student_aaliyah.jpg';
+import kunalImg from '../assets/images/student_kunal.jpg';
 import '../styles/certificate.css';
 
 /* ========== SVG ICON PATHS (matches original HTML) ========== */
@@ -66,9 +69,9 @@ const coursesData = [
 
 /* ========== TESTIMONIALS DATA ========== */
 const testimonials = [
-  { initial: 'M', name: 'Marcus Reyes', role: 'IT Support Learner', course: 'Modern IT Support Training: Part 1 (A+ 220-1102)', quote: '"This course provided a fantastic and practical foundation in IT and administrative concepts. The hands-on labs and tutorials were extremely helpful for building confidence."', rating: '5.0 rating', time: '2:14' },
-  { initial: 'A', name: 'Amara Sy', role: 'Cybersecurity Analyst Learner', course: 'Cybersecurity Analyst Certificate Program', quote: '"The incident response labs felt like real on-the-job scenarios. I walked into my interview already speaking the language of the role."', rating: '4.9 rating', time: '1:58' },
-  { initial: 'D', name: 'Daniel Cho', role: 'Cloud Engineer Learner', course: 'AWS Cloud Engineer Certificate Program', quote: '"Clear explanations and hands-on projects made AWS click for me. I passed my certification a month after finishing the program."', rating: '4.8 rating', time: '2:32' }
+  { initial: 'M', name: 'Marcus Reyes', role: 'IT Support Learner', image: marcusImg, videoUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', course: 'Modern IT Support Training: Part 1 (A+ 220-1102)', quote: '"This course provided a fantastic and practical foundation in IT and administrative concepts. The hands-on labs and tutorials were extremely helpful for building confidence."', rating: '5.0 rating', time: '2:14' },
+  { initial: 'A', name: 'Aaliyah Chen', role: 'Cybersecurity Analyst Learner', image: aaliyahImg, videoUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', course: 'Cybersecurity Analyst Certificate Program', quote: '"The Security+ and incident response modules gave me real confidence walking into interviews. I finally understood how it all connects."', rating: '5.0 rating', time: '1:52' },
+  { initial: 'K', name: 'Kunal Verma', role: 'Systems Engineer Learner', image: kunalImg, videoUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', course: 'Systems Engineer Certificate Program', quote: '"Guided labs on Cisco IOS and Windows Server made the difference. I went from theory to actually configuring real environments."', rating: '4.9 rating', time: '2:35' }
 ];
 
 /* ========== FILTER PILLS ========== */
@@ -100,7 +103,9 @@ const Certificate = () => {
   const [activeFilter, setActiveFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [tIndex, setTIndex] = useState(0);
-  const { openModal } = useModal();
+  const [isPlaying, setIsPlaying] = useState(false);
+  const videoRef = useRef(null);
+  const { openModal, showToast } = useModal();
   const coursesRef = useRef(null);
 
   const handleFilterClick = (filterId) => {
@@ -173,8 +178,40 @@ const Certificate = () => {
 
   // Testimonial navigation
   const t = testimonials[tIndex];
-  const handlePrev = () => setTIndex((tIndex - 1 + testimonials.length) % testimonials.length);
-  const handleNext = () => setTIndex((tIndex + 1) % testimonials.length);
+  const handlePrev = () => {
+    setIsPlaying(false);
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+    }
+    setTIndex((tIndex - 1 + testimonials.length) % testimonials.length);
+  };
+  const handleNext = () => {
+    setIsPlaying(false);
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+    }
+    setTIndex((tIndex + 1) % testimonials.length);
+  };
+
+  const togglePlay = (e) => {
+    e.stopPropagation();
+    if (!videoRef.current) return;
+
+    if (isPlaying) {
+      videoRef.current.pause();
+      setIsPlaying(false);
+      showToast('Video paused');
+    } else {
+      videoRef.current.play().then(() => {
+        setIsPlaying(true);
+        showToast(`Playing testimonial: ${t.name}`);
+      }).catch(err => {
+        console.error("Video failed to play:", err);
+      });
+    }
+  };
 
   return (
     <div className="cert-page">
@@ -266,14 +303,34 @@ const Certificate = () => {
         </div>
 
         <div className="cert-testimonial">
-          <div className="cert-testimonial__video">
-            <div className="cert-video-thumb">
-              <button className="cert-play-btn" aria-label="Play testimonial video">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="white"><path d="M8 5v14l11-7z" /></svg>
-              </button>
-              <span className="cert-video-tag">STUDENT TESTIMONIAL</span>
-              <span className="cert-video-name">{t.name}</span>
-              <span className="cert-video-time">{t.time}</span>
+          <div className="cert-testimonial__video" onClick={togglePlay} style={{ cursor: 'pointer' }}>
+            <div className="cert-video-thumb" style={{ position: 'relative', height: '260px', overflow: 'hidden' }}>
+              {isPlaying ? (
+                <video
+                  ref={videoRef}
+                  src={t.videoUrl}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', position: 'absolute', inset: 0 }}
+                  controls
+                  autoPlay
+                  onEnded={() => setIsPlaying(false)}
+                />
+              ) : (
+                <>
+                  {t.image && <img src={t.image} alt={t.name} style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0 }} />}
+                  <div className="overlay" style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.3)', zIndex: 1 }}></div>
+                  <button className="cert-play-btn" aria-label="Play testimonial video" style={{ zIndex: 2 }}>
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="white"><path d="M8 5v14l11-7z" /></svg>
+                  </button>
+                  <span className="cert-video-tag" style={{ zIndex: 2 }}>STUDENT TESTIMONIAL</span>
+                  <span className="cert-video-name" style={{ zIndex: 2 }}>{t.name}</span>
+                  <span className="cert-video-time" style={{ zIndex: 2 }}>{t.time}</span>
+                  <video
+                    ref={videoRef}
+                    src={t.videoUrl}
+                    style={{ display: 'none' }}
+                  />
+                </>
+              )}
             </div>
           </div>
 

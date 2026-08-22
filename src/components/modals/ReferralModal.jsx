@@ -24,8 +24,6 @@ const ReferralModal = () => {
         <p>This preview isn't the live site — click below to continue to JobSkillShare.</p>
         <a
           href="https://www.jobskillshare.org/?ref=afeefamalik280-gmail-com#/membership"
-          target="_blank"
-          rel="noopener noreferrer"
           className="btn btn-blue ref-modal-cta"
           onClick={closeModal}
         >

@@ -5,7 +5,7 @@ import { useModal } from '../../context/ModalContext';
 
 const ProgramsSection = () => {
   const navigate = useNavigate();
-  const { showToast } = useModal();
+  const { openModal, showToast } = useModal();
 
   const programsData = [
     {
@@ -70,7 +70,7 @@ const ProgramsSection = () => {
 
       <div className="center-btn-wrap">
         <button
-          className="btn btn-outline-blue"
+          className="btn btn-blue"
           style={{ padding: '11px 22px' }}
           onClick={() => navigate('/certificate#programs')}
         >
@@ -85,12 +85,13 @@ const ProgramsSection = () => {
           <p>
             Ask questions, follow announcements, and learn alongside other members building practical IT skills.
           </p>
-          <button
-            className="btn btn-blue"
-            onClick={() => showToast('Opening JobSkillShare Discord…')}
-          >
-            💬 Join Discord Community
-          </button>
+          {/* Isko change karke yeh likhein: */}
+<button
+  className="btn btn-blue"
+  onClick={() => openModal('referral')}
+>
+  💬 Join Discord Community
+</button>
         </div>
 
         <div className="community-right">

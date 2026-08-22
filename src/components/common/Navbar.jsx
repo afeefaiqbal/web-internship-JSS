@@ -37,20 +37,36 @@ const Navbar = () => {
     if (location.pathname !== '/') return;
 
     const sectionIds = ['#hero', '#programs', '#courses', '#community'];
+
     const handleScroll = () => {
-      const scrollPos = window.scrollY + 120;
+      const scrollPosition = window.scrollY + (window.innerHeight / 3);
+
       let current = '#hero';
+
       sectionIds.forEach((id) => {
-        const sec = document.querySelector(id);
-        if (sec && sec.offsetTop <= scrollPos) {
-          current = id;
+        const section = document.getElementById(id.substring(1)) || document.querySelector(id);
+
+        if (section) {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.offsetHeight;
+
+          if (window.scrollY >= sectionTop - 160 && window.scrollY < sectionTop + sectionHeight - 160) {
+            current = id;
+          }
         }
       });
+
       setActiveLink(current);
     };
 
+    // Run once when page loads
+    handleScroll();
+
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, [location.pathname]);
 
   return (
