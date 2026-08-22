@@ -79,10 +79,10 @@ const Footer = () => {
               <span>📍</span> 15524 New Hampshire Ave, Silver Spring, MD 20905
             </li>
             <li>
-              <span>✉️</span> support@jobskillshare.org
+              <span>✉️ <a href="https://www.jobskillshare.org/help-desk-course-outlook-troubleshooting/"> support@jobskillshare.org </a></span>
             </li>
             <li>
-              <span>💼</span> sales@jobskillshare.org
+              <span>💼 <a href="https://www.jobskillshare.org/help-desk-course-outlook-troubleshooting/"> sales@jobskillshare.org </a></span>
             </li>
           </ul>
         </div>

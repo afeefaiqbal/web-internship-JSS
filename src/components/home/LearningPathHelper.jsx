@@ -4,7 +4,7 @@ import { useModal } from '../../context/ModalContext';
 const LearningPathHelper = () => {
   const [selectedChipIndex, setSelectedChipIndex] = useState(null);
   const [learnText, setLearnText] = useState('');
-  const { showToast } = useModal();
+  const { showToast, openModal } = useModal();
 
   const chips = [
     { label: 'I am new to IT', text: 'I am new to IT and want to work in IT support.' },
@@ -21,11 +21,14 @@ const LearningPathHelper = () => {
   };
 
   const handleFindPath = () => {
+    // Agar input khali ho (trim se spaces bhi check hoti hain)
     if (!learnText.trim()) {
-      showToast('Tell us what you want to learn first.');
-    } else {
-      showToast('Finding your learning path…');
+      showToast('Please enter what you want to learn first.');
+      return;
     }
+
+    // Agar data entered ho toh modal open kare
+    openModal('referral');
   };
 
   return (
