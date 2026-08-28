@@ -85,13 +85,15 @@ const ProgramsSection = () => {
           <p>
             Ask questions, follow announcements, and learn alongside other members building practical IT skills.
           </p>
-          {/* Isko change karke yeh likhein: */}
-<button
-  className="btn btn-blue"
-  onClick={() => openModal('referral')}
->
-  💬 Join Discord Community
-</button>
+          <a
+            href="https://www.jobskillshare.org/discord/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-blue"
+            style={{ textDecoration: 'none' }}
+          >
+            💬 Join Discord Community
+          </a>
         </div>
 
         <div className="community-right">

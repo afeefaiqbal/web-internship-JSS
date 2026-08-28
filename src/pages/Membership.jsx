@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useModal } from '../context/ModalContext';
 import '../styles/membership2.css';
 
@@ -7,9 +7,8 @@ const Membership = () => {
   const [billingCycle, setBillingCycle] = useState('yearly'); // 'monthly' or 'yearly'
   const [activeFaq, setActiveFaq] = useState(null);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+
+
 
   const toggleFaq = (idx) => {
     setActiveFaq(activeFaq === idx ? null : idx);
@@ -209,16 +208,16 @@ const Membership = () => {
                 BEST VALUE
               </div>
               <div style={{ fontSize: '12px', fontWeight: 800, color: '#d97706', textTransform: 'uppercase', letterSpacing: '0.6px' }}>PREMIUM YEARLY</div>
-              <h3 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#0f172a', marginTop: '10px' }}>$349 <span style={{ fontSize: '14px', color: '#64748b', fontWeight: 500 }}>/ year</span></h3>
+              <h3 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#0f172a', marginTop: '10px' }}>$549 <span style={{ fontSize: '14px', color: '#64748b', fontWeight: 500 }}>/ year</span></h3>
               <div style={{ display: 'inline-block', background: '#fef3c7', color: '#92400e', fontSize: '12px', fontWeight: 800, padding: '3px 10px', borderRadius: '12px', marginTop: '4px', alignSelf: 'flex-start' }}>
-                Save $251 / year!
+                Save over 8% / year!
               </div>
 
               <hr style={{ border: 'none', borderTop: '1px solid #fef3c7', margin: '20px 0' }} />
 
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: '14px', color: '#334155', display: 'flex', flexDirection: 'column', gap: '14px' }}>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><span style={{ color: '#d97706', fontWeight: 800 }}>✓</span> <strong>Everything in Premium Monthly</strong></li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><span style={{ color: '#d97706', fontWeight: 800 }}>✓</span> <strong>2 Months FREE Savings</strong></li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><span style={{ color: '#d97706', fontWeight: 800 }}>✓</span> <strong>Save over 8% Yearly</strong></li>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><span style={{ color: '#d97706', fontWeight: 800 }}>✓</span> Priority Support &amp; Mentorship</li>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><span style={{ color: '#d97706', fontWeight: 800 }}>✓</span> Offline Certificate Downloads</li>
               </ul>

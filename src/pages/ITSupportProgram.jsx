@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useModal } from '../context/ModalContext';
 import '../styles/program.css';
@@ -10,9 +10,8 @@ const ITSupportProgram = () => {
   const [activeFaq, setActiveFaq] = useState(null);
   const [activeReviewIndex, setActiveReviewIndex] = useState(0);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+
+
 
   const handleScrollTo = (e, id) => {
     if (e) e.preventDefault();
@@ -352,7 +351,7 @@ const ITSupportProgram = () => {
               <span>core skills</span>
             </div>
           </div>
-          <div className="jss-program-skill-grid" style={{ gridTemplateColumns: `repeat(${programData.skillCategories.length}, 1fr)` }}>
+          <div className="jss-program-skill-grid">
             {programData.skillCategories.map((cat, idx) => (
               <article className="jss-program-skill-card" key={idx}>
                 <header>
@@ -455,14 +454,33 @@ const ITSupportProgram = () => {
                   <p className="desc">{course.desc}</p>
 
                   <div className="chip-row">
-                    <span className="chip-label">Topics:</span>
-                    {course.tags.map((t, i) => (
-                      <span className="chip" key={i}>{t}</span>
-                    ))}
+                    <span className="chip-label">
+                      <span>📚</span> Topics:
+                    </span>
+                    <div className="chip-list">
+                      {course.tags.map((t, i) => (
+                        <span className="chip" key={i}>{t}</span>
+                      ))}
+                    </div>
                   </div>
 
-                  <div className="jss-program-course-skills" style={{ marginTop: '10px' }}>
-                    <strong>Skills introduced:</strong> {course.skills}
+                  <div className="jss-program-course-skills">
+                    <div className="skills-heading">
+                      <span className="skills-badge-icon">⚡</span>
+                      <span className="skills-badge-text">Skills Introduced:</span>
+                    </div>
+                    <div className="skills-pills-list">
+                      {(typeof course.skills === 'string' ? course.skills.split(/[·•]/) : (course.skills || [])).map((s, i) => {
+                        const trimmed = typeof s === 'string' ? s.trim() : s;
+                        if (!trimmed) return null;
+                        return (
+                          <span className="skill-pill-item" key={i}>
+                            <span className="skill-dot">✓</span>
+                            {trimmed}
+                          </span>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
                 <button className="btn-view" onClick={() => openModal('referral')}>
@@ -613,9 +631,11 @@ const ITSupportProgram = () => {
                   <span className="q">{faqItem.q}</span>
                   <span className="faq-toggle">{activeFaq === idx ? '−' : '+'}</span>
                 </div>
-                <div className="a">
-                  <p>{faqItem.a}</p>
-                </div>
+                {activeFaq === idx && (
+                  <div className="a">
+                    <p>{faqItem.a}</p>
+                  </div>
+                )}
               </div>
             ))}
           </div>

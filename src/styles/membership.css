@@ -6,12 +6,12 @@
   --blue-light: #EFF6FF;
   --green: #16A34A;
   --red: #DC2626;
-  --text-dark: #111827;
-  --text-mid: #374151;
-  --text-light: #6B7280;
-  --text-faint: #9CA3AF;
-  --border: #E5E7EB;
-  --bg: #F3F4F6;
+  --text-dark: #0f172a;
+  --text-mid: #1e293b;
+  --text-light: #334155;
+  --text-faint: #475569;
+  --border: #cbd5e1;
+  --bg: #f1f5f9;
   --card-bg: #FFFFFF;
   background: var(--bg);
   min-height: 100vh;

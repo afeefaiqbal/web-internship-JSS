@@ -9,23 +9,23 @@
   --navy-600: #173d6e;
   --blue-600: #1a5fb4;
   --blue-500: #1e8fef;
-  --blue-100: #eaf1fb;
-  --blue-50: #f2f6fc;
-  --gold-500: #fbbf24;
-  --green-600: #1a8a4a;
-  --green-100: #e5f6ec;
-  --bg-page: #f8fafc;
+  --blue-100: #e0e7ff;
+  --blue-50: #eef2ff;
+  --gold-500: #d97706;
+  --green-600: #16a34a;
+  --green-100: #dcfce7;
+  --bg-page: #f1f5f9;
   --white: #ffffff;
   --ink-900: #0f172a;
-  --ink-700: #33404f;
-  --ink-500: #64748b;
-  --ink-400: #94a3b8;
-  --border: #e2e8f0;
+  --ink-700: #1e293b;
+  --ink-500: #334155;
+  --ink-400: #475569;
+  --border: #cbd5e1;
   --radius-lg: 18px;
   --radius-md: 12px;
   --radius-sm: 8px;
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
   --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.12);
   background: var(--bg-page);
   color: var(--ink-700);
@@ -433,8 +433,9 @@
 }
 
 .jss-program-page .jss-program-skill-summary {
-  text-align: right;
-  background: var(--blue-100);
+  text-align: center;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
   padding: 8px 18px;
   border-radius: var(--radius-md);
 }
@@ -443,50 +444,82 @@
   font-size: 22px;
   color: var(--blue-600);
   display: block;
+  line-height: 1;
 }
 
 .jss-program-page .jss-program-skill-summary span {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--blue-600);
   text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 3px;
+  display: block;
 }
 
 .jss-program-page .jss-program-skill-grid {
   display: grid;
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
 }
 
 .jss-program-page .jss-program-skill-card {
-  background: var(--bg-page);
-  border: 1px solid var(--border);
+  background: var(--white);
+  border: 1.5px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 24px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.jss-program-page .jss-program-skill-card:hover {
+  transform: translateY(-2px);
+  border-color: #94a3b8;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
 
 .jss-program-page .jss-program-skill-card header {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
+  gap: 12px;
+  margin-bottom: 16px;
+  width: 100%;
 }
 
 .jss-program-page .jss-program-skill-icon {
-  font-size: 24px;
+  font-size: 22px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jss-program-page .jss-program-skill-card header > div {
+  flex: 1;
+  min-width: 0;
 }
 
 .jss-program-page .jss-program-skill-card h3 {
-  font-size: 17px;
-  font-weight: 800;
+  font-size: 15.5px;
+  font-weight: 700;
   color: var(--navy-800);
   margin: 0;
+  line-height: 1.3;
 }
 
 .jss-program-page .jss-program-skill-count {
   margin-left: auto;
-  font-size: 12px;
-  color: var(--ink-400);
-  font-weight: 600;
+  font-size: 11px;
+  color: var(--blue-600);
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .jss-program-page .jss-program-skill-card ul {
@@ -495,7 +528,7 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
 
 .jss-program-page .jss-program-skill-card li {
@@ -503,6 +536,7 @@
   color: var(--ink-700);
   position: relative;
   padding-left: 14px;
+  line-height: 1.45;
 }
 
 .jss-program-page .jss-program-skill-card li::before {
@@ -675,18 +709,19 @@
 }
 
 .jss-program-page .jss-program-course-card {
-  background: var(--bg-page);
-  border: 1px solid var(--border);
+  background: var(--white);
+  border: 1.5px solid var(--border);
   border-radius: var(--radius-md);
   padding: 24px;
   display: flex;
   gap: 20px;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .jss-program-page .jss-program-course-card:hover {
   transform: translateY(-2px);
-  background: var(--white);
+  border-color: #94a3b8;
   box-shadow: var(--shadow-md);
 }
 
@@ -743,26 +778,122 @@
   font-weight: 600;
 }
 
+/* Topics & Skills Introduced */
 .jss-program-page .chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.jss-program-page .chip-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jss-program-page .chip-list {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   align-items: center;
 }
 
-.jss-program-page .chip-label {
+.jss-program-page .chip {
+  background: #f1f5f9;
+  border: 1.2px solid #cbd5e1;
   font-size: 11.5px;
-  color: var(--ink-400);
   font-weight: 600;
+  color: #1e293b;
+  padding: 4px 11px;
+  border-radius: 99px;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
-.jss-program-page .chip {
-  background: var(--white);
-  border: 1px solid var(--border);
+.jss-program-page .chip:hover {
+  background: #e0e7ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* Skills Spotlight Container */
+.jss-program-page .jss-program-course-skills {
+  margin-top: 14px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f0f7ff 100%);
+  border: 1.5px solid #dbeafe;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.jss-program-page .jss-program-course-card:hover .jss-program-course-skills {
+  border-color: #bfdbfe;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.06);
+}
+
+.jss-program-page .skills-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jss-program-page .skills-badge-icon {
+  font-size: 13px;
+  color: #2563eb;
+}
+
+.jss-program-page .skills-badge-text {
   font-size: 11.5px;
-  color: var(--ink-700);
-  padding: 3px 10px;
+  font-weight: 800;
+  color: #1e40af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.jss-program-page .skills-pills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: center;
+}
+
+.jss-program-page .skill-pill-item {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #c7d2fe;
+  padding: 4px 10px;
   border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: all 0.15s ease;
+}
+
+.jss-program-page .skill-pill-item:hover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.jss-program-page .skill-dot {
+  color: #2563eb;
+  font-weight: 800;
+  font-size: 11px;
 }
 
 .jss-program-page .btn-view {
@@ -1137,22 +1268,33 @@
 .jss-program-page .faq-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   margin-top: 20px;
 }
 
 .jss-program-page .faq-item {
-  background: var(--bg-page);
-  border: 1px solid var(--border);
+  background: var(--white);
+  border: 1.5px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.jss-program-page .faq-item:hover {
+  border-color: #94a3b8;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
 }
 
 .jss-program-page .faq-item.open {
   background: var(--white);
-  border-color: #cbd5e1;
+  border-color: var(--blue-600);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.08);
+}
+
+.jss-program-page .faq-item.closed .a {
+  display: none;
 }
 
 .jss-program-page .faq-head {
@@ -1160,27 +1302,57 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
+  user-select: none;
 }
 
 .jss-program-page .faq-item .q {
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--navy-800);
+  line-height: 1.4;
+}
+
+.jss-program-page .faq-item.open .q {
+  color: var(--blue-600);
 }
 
 .jss-program-page .faq-toggle {
-  font-size: 20px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
   color: var(--blue-600);
-  font-weight: 400;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.jss-program-page .faq-item:hover .faq-toggle {
+  background: var(--blue-600);
+  color: var(--white);
+  border-color: var(--blue-600);
+}
+
+.jss-program-page .faq-item.open .faq-toggle {
+  background: var(--blue-600);
+  color: var(--white);
+  border-color: var(--blue-600);
 }
 
 .jss-program-page .faq-item .a {
-  padding: 0 24px 18px;
+  padding: 0 24px 20px;
   font-size: 14px;
-  color: var(--ink-500);
-  line-height: 1.6;
+  color: var(--ink-700);
+  line-height: 1.65;
   border-top: 1px solid var(--border);
-  padding-top: 14px;
+  padding-top: 16px;
+  background: #f8fafc;
 }
 
 /* ============ FINAL CTA ============ */
@@ -1229,85 +1401,263 @@
 }
 
 /* Responsive */
+/* ============ RESPONSIVE RULES ============ */
 @media (max-width: 960px) {
   .jss-program-page .jss-hero-container {
     grid-template-columns: 1fr;
+    gap: 32px;
   }
+  
   .jss-program-page .jss-program-capability-grid,
   .jss-program-page .jss-program-project-layout,
   .jss-program-page .screenshot-reviews-card {
     grid-template-columns: 1fr;
   }
+  
   .jss-program-page .jss-program-skill-grid {
     grid-template-columns: 1fr !important;
   }
+  
   .jss-program-page .jss-program-course-card {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
   }
-  .jss-program-page .jss-program-stats {
-    grid-template-columns: repeat(2, 1fr);
+  
+  .jss-program-page .jss-program-course-card .btn-view {
+    width: 100%;
+    text-align: center;
+    margin-top: 14px;
+  }
+
+  .jss-program-page .jss-program-section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .jss-program-page .jss-program-section-head .subtext {
+    text-align: left;
+  }
+
+  .jss-program-page .jss-program-skill-summary {
+    text-align: left;
+    width: 100%;
   }
 }
 
-@media (max-width: 520px) {
-  .jss-program-page .jss-program-quick-nav {
-    top: 62px !important;
-  }
-  
-  .jss-program-page .jss-quick-nav-inner {
-    padding: 0 8px !important;
-    gap: 8px !important;
-    justify-content: space-around !important;
-    overflow-x: hidden !important;
-  }
-  
-  .jss-program-page .jss-quick-nav-inner .jump-title {
-    display: none !important;
-  }
-  
-  .jss-program-page .jss-quick-nav-inner a {
-    font-size: 11px !important;
-    padding: 4px 6px !important;
+@media (max-width: 768px) {
+  .jss-program-page .jss-program-main-content {
+    padding: 28px 16px;
+    gap: 28px;
   }
 
-  .jss-program-page .jss-program-main-content {
-    padding: 24px 16px !important;
-    gap: 24px !important;
+  .jss-program-page .jss-program-panel,
+  .jss-program-page .jss-program-project-showcase,
+  .jss-program-page .screenshot-reviews-section {
+    padding: 22px 18px;
+    border-radius: var(--radius-md);
   }
 
   .jss-program-page h1 {
-    font-size: 24px !important;
-    line-height: 1.3 !important;
+    font-size: 26px !important;
+    line-height: 1.25 !important;
   }
 
   .jss-program-page h2 {
-    font-size: 20px !important;
+    font-size: 21px !important;
+    line-height: 1.3 !important;
   }
 
+  .jss-program-page .jss-program-tagline {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  .jss-program-page .jss-program-desc {
+    font-size: 13.5px;
+    margin-bottom: 18px;
+  }
+
+  /* Horizontal clean assurances */
+  .jss-program-page .jss-program-assurance {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .jss-program-page .jss-program-assurance span {
+    display: flex;
+    align-items: center;
+    white-space: normal;
+  }
+
+  /* 2x2 Clean Stats Grid */
   .jss-program-page .jss-program-stats {
-    grid-template-columns: 1fr !important;
-    gap: 12px !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    margin-bottom: 20px;
   }
 
-  .jss-program-page .jss-program-stat-card {
-    padding: 12px !important;
-  }
-  
-  .jss-program-page .jss-hero-container {
-    padding: 24px 16px !important;
+  .jss-program-page .jss-program-stats span {
+    padding: 10px 8px;
+    font-size: 11px;
   }
 
+  .jss-program-page .jss-program-stats span strong {
+    font-size: 17px;
+  }
+
+  /* CTA Buttons */
+  .jss-program-page .jss-course-ctas {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .jss-program-page .jss-course-btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Roadmap Timeline Horizontal Layout */
+  .jss-program-page .modern-roadmap-card-item {
+    gap: 12px;
+    padding-bottom: 20px;
+  }
+
+  .jss-program-page .node-number {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .jss-program-page .modern-roadmap-card-body {
+    padding: 14px 16px;
+  }
+
+  .jss-program-page .roadmap-card-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    width: 100%;
+  }
+
+  .jss-program-page .roadmap-badge-stage {
+    font-size: 10px;
+    padding: 2.5px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .jss-program-page .roadmap-step-counter {
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .jss-program-page .modern-roadmap-card-body h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .jss-program-page .modern-roadmap-card-body p {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  /* Course Card */
+  .jss-program-page .jss-program-course-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .jss-program-page .jss-program-course-card .num-badge {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .jss-program-page .jss-program-course-card .row-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .jss-program-page .jss-program-course-card h4 {
+    font-size: 15px;
+    margin: 3px 0 4px;
+  }
+
+  .jss-program-page .jss-program-course-card p.desc {
+    font-size: 12.5px;
+    margin-bottom: 8px;
+  }
+
+  .jss-program-page .jss-program-course-card .dur {
+    font-size: 11.5px;
+    margin-top: 2px;
+  }
+
+  .jss-program-page .chip-row {
+    margin-top: 10px;
+    gap: 6px;
+  }
+
+  .jss-program-page .chip {
+    font-size: 11px;
+    padding: 3px 9px;
+  }
+
+  .jss-program-page .jss-program-course-skills {
+    margin-top: 10px;
+    padding: 10px 12px;
+  }
+
+  .jss-program-page .skill-pill-item {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+
+  /* Sticky Horizontal Nav on Mobile */
+  .jss-program-page .jss-program-quick-nav {
+    top: 56px !important;
+  }
+
+  .jss-program-page .jss-quick-nav-inner {
+    padding: 8px 14px !important;
+    gap: 14px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    white-space: nowrap !important;
+    justify-content: flex-start !important;
+  }
+
+  .jss-program-page .jss-quick-nav-inner .jump-title {
+    display: none !important;
+  }
+
+  .jss-program-page .jss-quick-nav-inner a {
+    font-size: 12px !important;
+    padding: 4px 8px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Screenshot Reviews */
   .jss-program-page .screenshot-reviews-head {
     flex-direction: column !important;
     align-items: flex-start !important;
-    gap: 12px !important;
+    gap: 10px !important;
   }
 
   .jss-program-page .screenshot-rating-header {
     text-align: left !important;
-    margin-top: 4px !important;
-    display: block !important;
     width: 100% !important;
   }
 }

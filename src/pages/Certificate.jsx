@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, useNavigationType } from 'react-router-dom';
 import { useModal } from '../context/ModalContext';
 import { getCoverImage } from '../utils/coverImages';
 import marcusImg from '../assets/images/student_marcus.jpg';
@@ -38,33 +38,33 @@ const programsData = [
   { cat: 'cloud', thumb: 'aws', badge: 'Intermediate to Advanced', title: 'AWS Cloud Engineer Certificate Program', desc: 'Master the skills needed for AWS Cloud architecture and management, gaining expertise in AWS services, operations, and DevOps tools.', tags: ['AWS', 'EC2', 'S3', 'IAM'], meta: '3 Courses · 445 Lessons' },
   { cat: 'networking', thumb: 'cisco', badge: 'Intermediate to Advanced', title: 'Cisco Network Engineer Certificate Program', desc: 'Gain practical skills and hands-on experience to excel as a Cisco Network Engineer, mastering networking concepts, configurations, and security protocols.', tags: ['CCNA', 'Routing', 'Switching'], meta: '4 Courses · 520 Lessons' },
   { cat: 'individual', thumb: 'freelance', badge: 'Beginner to Intermediate', title: 'Become a Freelancer | Skills-to-Income Program', desc: 'This program provides comprehensive training to help you start and grow a successful freelance business.', tags: ['Freelancing', 'Business', 'Marketing'], meta: '3 Courses · 180 Lessons' },
-  { cat: 'data', thumb: 'data', badge: 'Beginner to Intermediate', title: 'Data Analytics Certificate Program', desc: 'Transform Data into Insights with Power BI. Learn to harness the power of Microsoft Power BI to convert raw data into actionable insights and build interactive dashboards.', tags: ['Power BI', 'Excel', 'SQL'], meta: '4 Courses · 310 Lessons' },
-  { cat: 'data', thumb: 'datasci', badge: 'Beginner to Intermediate', title: 'Data Scientist Certificate Program', desc: 'Start your journey in data science by mastering Python programming, data manipulation, and foundational data science concepts.', tags: ['Python', 'Pandas', 'Statistics'], meta: '5 Courses · 425 Lessons' },
+  { cat: 'data', thumb: 'data', badge: 'Beginner to Intermediate', title: 'Data Analytics Certificate Program', desc: 'Transform Data into Insights with Power BI. Learn to harness the power of Microsoft Power BI to convert raw data into actionable insights and build interactive dashboards.', tags: ['Power BI', 'Excel', 'SQL'], meta: '4 Courses · 310 Lessons', externalUrl: 'https://www.jobskillshare.org/certificate-program/data-analytics-certificate-program/' },
+  { cat: 'data', thumb: 'datasci', badge: 'Beginner to Intermediate', title: 'Data Scientist Certificate Program', desc: 'Start your journey in data science by mastering Python programming, data manipulation, and foundational data science concepts.', tags: ['Python', 'Pandas', 'Statistics'], meta: '5 Courses · 425 Lessons', externalUrl: 'https://www.jobskillshare.org/certificate-program/data-science-certificate-program/' },
   { cat: 'ai', thumb: 'ai', badge: 'Intermediate to Advanced', title: 'AI Engineering Certificate Program', desc: 'Master Python programming and foundational AI engineering skills in this hands-on certificate program, designed to equip you for automation and data-driven roles.', tags: ['Python', 'AI', 'Machine Learning'], meta: '4 Courses · 380 Lessons' },
   { cat: 'it-support', thumb: 'helpdesk', badge: 'Beginner to Intermediate', title: 'Working as an IT Support Technician | Free Program', desc: 'Build a career in IT Support with foundational skills, core technical knowledge, and professional development for aspiring IT support technicians.', tags: ['Helpdesk', 'Troubleshooting', 'Customer Service'], meta: '3 Courses · 210 Lessons' }
 ];
 
 /* ========== COURSE DATA ========== */
 const coursesData = [
-  { title: 'Modern IT Support Training: Part 1 | A+ (220-1102)', points: ['Setting up workstations', 'Software installation', 'Network connectivity'], duration: '35 hours 54 min', lessons: 310, thumb: 'itsupport', isNew: true, isFree: true },
-  { title: 'Modern IT Support Training: Part 2 | A+ (220-1101)', points: ['Basic networking', 'Troubleshooting', 'Understanding computer components'], duration: '12 hours 0 min', lessons: 55, thumb: 'itsupport', isNew: true, isFree: true },
-  { title: 'IT Support: Active Directory and Tech Skills', points: ['Active Directory management', 'User and group configuration', 'Group policy implementation'], duration: '13 hours 0 min', lessons: 119, thumb: 'itsupport', isNew: false, isFree: true },
-  { title: 'IT Support: People Skills for IT Professionals', points: ['Professional communication', 'Listening skills', 'Conflict resolution'], duration: '5 hours 0 min', lessons: 24, thumb: 'people', isNew: false, isFree: true },
-  { title: 'IT Support Resume, Applying for Jobs and Communities', points: ['Resume Building', 'Job Search Strategies', 'Interview Preparation'], duration: '6 hours 0 min', lessons: 20, thumb: 'helpdesk', isNew: false, isFree: true },
-  { title: 'Advance IT Support | Modern Desktop Administrator', points: ['Installing Windows 10', 'Upgrading to Windows 10', 'Configuring Windows updates'], duration: '25 hours 0 min', lessons: 490, thumb: 'desktop', isNew: false, isFree: true },
-  { title: 'AI for IT Professionals', points: ['AI fundamentals for IT', 'Automation workflows', 'AI-assisted troubleshooting'], duration: '8 hours 15 min', lessons: 98, thumb: 'ai', isNew: false, isFree: false },
-  { title: 'AWS Cloud Administrator', points: ['Core AWS services', 'Cloud infrastructure setup', 'Monitoring and cost control'], duration: '10 hours 45 min', lessons: 220, thumb: 'aws', isNew: true, isFree: false },
-  { title: 'AWS DevOps Engineer Certificate', points: ['CI/CD pipeline design', 'Infrastructure as code', 'Deployment automation'], duration: '22 hours 0 min', lessons: 265, thumb: 'devops', isNew: false, isFree: false },
-  { title: 'Azure DevOps: Real-World Case Studies', points: ['Enterprise DevOps workflows', 'Release management', 'Team collaboration boards'], duration: '15 hours 30 min', lessons: 185, thumb: 'azure', isNew: false, isFree: false },
-  { title: 'Cisco CCNA (200-301) Networking Skills', points: ['Routing and switching', 'Network security basics', 'CCNA exam preparation'], duration: '28 hours 0 min', lessons: 340, thumb: 'ccna', isNew: true, isFree: false },
-  { title: 'Cisco Core Networking | Packet Tracer', points: ['Core networking concepts', 'Hands-on Packet Tracer labs', 'Device configuration'], duration: '20 hours 15 min', lessons: 245, thumb: 'cisco', isNew: false, isFree: false },
-  { title: 'Cloud Administrator | Basics', points: ['Cloud platform fundamentals', 'Resource provisioning', 'Basic administration tasks'], duration: '10 hours 0 min', lessons: 120, thumb: 'azure', isNew: false, isFree: false },
-  { title: 'CompTIA Linux+ (XK0-005)', points: ['Linux administration', 'Shell scripting basics', 'Linux+ exam preparation'], duration: '16 hours 30 min', lessons: 195, thumb: 'linux', isNew: false, isFree: false },
-  { title: 'CompTIA Security+ Training (SY0-701) Part 1', points: ['Core security concepts', 'Threats and vulnerabilities', 'Risk management basics'], duration: '14 hours 0 min', lessons: 170, thumb: 'sec', isNew: false, isFree: false },
-  { title: 'CompTIA Security+ Training (SY0-701) Part 2', points: ['Advanced security topics', 'Incident response', 'Security+ exam preparation'], duration: '15 hours 45 min', lessons: 385, thumb: 'sec', isNew: false, isFree: false },
-  { title: 'Cybersecurity Technical Skills by an Expert', points: ['Advanced cybersecurity techniques', 'Real-world threat analysis', 'Expert-led best practices'], duration: '12 hours 0 min', lessons: 145, thumb: 'cyber', isNew: false, isFree: false },
-  { title: 'Freelancing - Sell Your Skills and Make Money Online', points: ['Building a freelance profile', 'Finding and pricing work', 'Client communication'], duration: '9 hours 30 min', lessons: 115, thumb: 'freelance', isNew: false, isFree: false },
-  { title: 'Microsoft 365 for IT Professionals', points: ['Microsoft 365 administration', 'Environment optimization', 'User and license management'], duration: '14 hours 30 min', lessons: 175, thumb: 'm365', isNew: false, isFree: false }
+  { title: 'Modern IT Support Training: Part 1 | A+ (220-1102)', points: ['Setting up workstations', 'Software installation', 'Network connectivity'], duration: '35 hours 54 min', lessons: 310, thumb: 'itsupport', isNew: true, isFree: true, url: 'https://www.jobskillshare.org/course/it-support-fundamentals/' },
+  { title: 'Modern IT Support Training: Part 2 | A+ (220-1101)', points: ['Basic networking', 'Troubleshooting', 'Understanding computer components'], duration: '12 hours 0 min', lessons: 55, thumb: 'itsupport', isNew: true, isFree: true, url: 'https://www.jobskillshare.org/course/it-support-hardware-essentials/' },
+  { title: 'IT Support: Active Directory and Tech Skills', points: ['Active Directory management', 'User and group configuration', 'Group policy implementation'], duration: '13 hours 0 min', lessons: 119, thumb: 'itsupport', isNew: false, isFree: true, url: 'https://www.jobskillshare.org/course/help-desk-technical-skills/' },
+  { title: 'IT Support: People Skills for IT Professionals', points: ['Professional communication', 'Listening skills', 'Conflict resolution'], duration: '5 hours 0 min', lessons: 24, thumb: 'people', isNew: false, isFree: true, url: 'https://www.jobskillshare.org/course/help-desk-soft-skills-v1-0/' },
+  { title: 'IT Support Resume, Applying for Jobs and Communities', points: ['Resume Building', 'Job Search Strategies', 'Interview Preparation'], duration: '6 hours 0 min', lessons: 20, thumb: 'helpdesk', isNew: false, isFree: true, url: 'https://www.jobskillshare.org/course/it-support-resume-communities/' },
+  { title: 'Advance IT Support | Modern Desktop Administrator', points: ['Installing Windows 10', 'Upgrading to Windows 10', 'Configuring Windows updates'], duration: '25 hours 0 min', lessons: 490, thumb: 'desktop', isNew: false, isFree: true, url: 'https://www.jobskillshare.org/course/md-100-practice-lab-lab-video-course/' },
+  { title: 'AI for IT Professionals', points: ['AI fundamentals for IT', 'Automation workflows', 'AI-assisted troubleshooting'], duration: '8 hours 15 min', lessons: 98, thumb: 'ai', isNew: false, isFree: false, url: 'https://www.jobskillshare.org/course/ai-for-it-professionals-knowledge-sharing/' },
+  { title: 'AWS Cloud Administrator', points: ['Core AWS services', 'Cloud infrastructure setup', 'Monitoring and cost control'], duration: '10 hours 45 min', lessons: 220, thumb: 'aws', isNew: true, isFree: false, url: 'https://www.jobskillshare.org/course/aws-cloud-practitioner/' },
+  { title: 'AWS DevOps Engineer Certificate', points: ['CI/CD pipeline design', 'Infrastructure as code', 'Deployment automation'], duration: '22 hours 0 min', lessons: 265, thumb: 'devops', isNew: false, isFree: false, url: 'https://www.jobskillshare.org/course/aws-devops-engineer-certification/' },
+  { title: 'Azure DevOps: Real-World Case Studies', points: ['Enterprise DevOps workflows', 'Release management', 'Team collaboration boards'], duration: '15 hours 30 min', lessons: 185, thumb: 'azure', isNew: false, isFree: false, url: 'https://www.jobskillshare.org/course/azure-devops-real-world-case-studies/' },
+  { title: 'Cisco CCNA (200-301) Networking Skills', points: ['Routing and switching', 'Network security basics', 'CCNA exam preparation'], duration: '28 hours 0 min', lessons: 340, thumb: 'ccna', isNew: true, isFree: false, url: 'https://www.jobskillshare.org/course/cisco-ccna-200-301-networking-skills/' },
+  { title: 'Cisco Core Networking | Packet Tracer', points: ['Core networking concepts', 'Hands-on Packet Tracer labs', 'Device configuration'], duration: '20 hours 15 min', lessons: 245, thumb: 'cisco', isNew: false, isFree: false, url: 'https://www.jobskillshare.org/course/cisco-networking-knowledge-with-packet-tracer/' },
+  { title: 'Cloud Administrator | Basics', points: ['Cloud platform fundamentals', 'Resource provisioning', 'Basic administration tasks'], duration: '10 hours 0 min', lessons: 120, thumb: 'azure', isNew: false, isFree: false, url: 'https://www.jobskillshare.org/course/cloud-fundamentals-for-it-professionals-v1-0/' },
+  { title: 'CompTIA Linux+ (XK0-005)', points: ['Linux administration', 'Shell scripting basics', 'Linux+ exam preparation'], duration: '16 hours 30 min', lessons: 195, thumb: 'linux', isNew: false, isFree: false, url: 'https://www.jobskillshare.org/course/comptia-linux-xk0-005/' },
+  { title: 'CompTIA Security+ Training (SY0-701) Part 1', points: ['Core security concepts', 'Threats and vulnerabilities', 'Risk management basics'], duration: '14 hours 0 min', lessons: 170, thumb: 'sec', isNew: false, isFree: false, url: 'https://www.jobskillshare.org/course/comptia-security-sy0-701-training/' },
+  { title: 'CompTIA Security+ Training (SY0-701) Part 2', points: ['Advanced security topics', 'Incident response', 'Security+ exam preparation'], duration: '15 hours 45 min', lessons: 385, thumb: 'sec', isNew: false, isFree: false, url: 'https://www.jobskillshare.org/course/comptia-security-sy0-701-part-2/' },
+  { title: 'Cybersecurity Technical Skills by an Expert', points: ['Advanced cybersecurity techniques', 'Real-world threat analysis', 'Expert-led best practices'], duration: '12 hours 0 min', lessons: 145, thumb: 'cyber', isNew: false, isFree: false, url: 'https://www.jobskillshare.org/course/cyber-security-technical-training-fundamentals/' },
+  { title: 'Freelancing - Sell Your Skills and Make Money Online', points: ['Building a freelance profile', 'Finding and pricing work', 'Client communication'], duration: '9 hours 30 min', lessons: 115, thumb: 'freelance', isNew: false, isFree: false, url: 'https://www.jobskillshare.org/course/the-complete-freelance-playbook-advanced-edition/' },
+  { title: 'Microsoft 365 for IT Professionals', points: ['Microsoft 365 administration', 'Environment optimization', 'User and license management'], duration: '14 hours 30 min', lessons: 175, thumb: 'm365', isNew: false, isFree: false, url: 'https://www.jobskillshare.org/course/microsoft-365-for-it-professionals/' }
 ];
 
 /* ========== TESTIMONIALS DATA ========== */
@@ -119,8 +119,12 @@ const Certificate = () => {
 
   const location = useLocation();
   const navigate = useNavigate();
+  const navType = useNavigationType();
 
   useEffect(() => {
+    // On back/forward navigation, let the browser restore scroll position
+    if (navType === 'POP') return;
+
     const hash = location.hash;
     if (hash) {
       setTimeout(() => {
@@ -132,18 +136,20 @@ const Certificate = () => {
           window.scrollTo({ top: y, behavior: 'smooth' });
         }
       }, 100);
-    } else {
-      window.scrollTo(0, 0);
     }
-  }, [location.pathname, location.hash]);
+  }, [location.pathname, location.hash, navType]);
   const handleOpenModal = (e) => {
     e.preventDefault();
     openModal('referral');
   };
 
-  const handleProgramClick = (title) => (e) => {
+  const handleProgramClick = (prog) => (e) => {
     e.preventDefault();
-    const t = title ? title.toLowerCase() : '';
+    if (prog.externalUrl) {
+      window.open(prog.externalUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    const t = prog.title ? prog.title.toLowerCase() : '';
     if (t.includes('cyber')) {
       navigate('/program/cybersecurity');
     } else if (t.includes('aws')) {
@@ -264,7 +270,7 @@ const Certificate = () => {
           {filteredPrograms.map((prog, idx) => {
             const coverImg = getCoverImage(prog.thumb, prog.title);
             return (
-              <article className="cert-card" key={idx} onClick={handleProgramClick(prog.title)} style={{ cursor: 'pointer' }}>
+              <article className="cert-card" key={idx} onClick={handleProgramClick(prog)} style={{ cursor: 'pointer' }}>
                 <div className={`cert-card__thumb cert-thumb--${prog.thumb}`}>
                   <img src={coverImg} alt={prog.title} className="cert-cover-img" />
                   <span className="cert-badge">{prog.badge}</span>
@@ -279,7 +285,7 @@ const Certificate = () => {
                   </div>
                   <div className="cert-card__foot">
                     <span className="cert-meta">{prog.meta}</span>
-                    <a href="/program" className="cert-link-arrow" onClick={handleProgramClick(prog.title)}>Explore Program →</a>
+                    <a href="/program" className="cert-link-arrow" onClick={handleProgramClick(prog)}>Explore Program →</a>
                   </div>
                 </div>
               </article>
@@ -395,7 +401,7 @@ const Certificate = () => {
                     ))}
                   </ul>
                   <div className="cert-course-card__meta">{course.duration} · {course.lessons} Lessons</div>
-                  <a href="#" className="btn cert-btn--course" onClick={handleOpenModal}>
+                  <a href={course.url} className="btn cert-btn--course">
                     {course.isFree ? 'Watch Free Course' : 'View Course Details'} →
                   </a>
                 </div>

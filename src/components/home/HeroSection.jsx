@@ -79,7 +79,7 @@ const HeroSection = () => {
             <div className="orbit-ring orbit-ring-inner"></div>
             <div className="orbit-ring orbit-ring-mid"></div>
             <div className="orbit-ring orbit-ring-outer"></div>
-            
+
             <div className="deco-dot dot-1"></div>
             <div className="deco-dot dot-2"></div>
             <div className="deco-dot dot-3"></div>
@@ -107,7 +107,7 @@ const HeroSection = () => {
                 >
                   <span className="ic">
                     <svg viewBox="0 0 24 24" className="orbit-icon" fill="currentColor">
-                      <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/>
+                      <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
                     </svg>
                   </span>
                   Programs
@@ -125,7 +125,7 @@ const HeroSection = () => {
                 >
                   <span className="ic">
                     <svg viewBox="0 0 24 24" className="orbit-icon" fill="currentColor">
-                      <path d="M8 5v14l11-7z"/>
+                      <path d="M8 5v14l11-7z" />
                     </svg>
                   </span>
                   Courses
@@ -144,7 +144,7 @@ const HeroSection = () => {
                 >
                   <span className="ic">
                     <svg viewBox="0 0 24 24" className="orbit-icon" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M10 2v7.31L4.75 19.3a2 2 0 0 0 1.75 2.7h11a2 2 0 0 0 1.75-2.7L14 9.31V2ZM8.5 2h7M6 18h12"/>
+                      <path d="M10 2v7.31L4.75 19.3a2 2 0 0 0 1.75 2.7h11a2 2 0 0 0 1.75-2.7L14 9.31V2ZM8.5 2h7M6 18h12" />
                     </svg>
                   </span>
                   Labs
@@ -163,7 +163,7 @@ const HeroSection = () => {
                 >
                   <span className="ic">
                     <svg viewBox="0 0 24 24" className="orbit-icon" fill="currentColor">
-                      <path d="M9 4.5L11 9l4.5 2L11 13l-2 4.5L7 13l-4.5-2L7 9zm10 10.5l1 2.25L22.25 18L20 19l-1 2.25L18 19l-2.25-1L18 17zm0-12l1 2.25L22.25 6L20 7l-1 2.25L18 7l-2.25-1L18 5z"/>
+                      <path d="M9 4.5L11 9l4.5 2L11 13l-2 4.5L7 13l-4.5-2L7 9zm10 10.5l1 2.25L22.25 18L20 19l-1 2.25L18 19l-2.25-1L18 17zm0-12l1 2.25L22.25 6L20 7l-1 2.25L18 7l-2.25-1L18 5z" />
                     </svg>
                   </span>
                   AI Help

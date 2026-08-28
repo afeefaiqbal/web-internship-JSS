@@ -1,18 +1,17 @@
 import React from 'react';
-import { useModal } from '../../context/ModalContext';
 import { getCoverImage } from '../../utils/coverImages';
 
-const CourseCard = ({ title, topics, meta, badges, thumb }) => {
-  const { openModal } = useModal();
-
-  const handleClick = () => {
-    openModal('referral');
-  };
-
+const CourseCard = ({ title, topics, meta, badges, thumb, url }) => {
   const coverImg = getCoverImage(thumb, title);
 
+  const handleClick = () => {
+    if (url) {
+      window.location.href = url;
+    }
+  };
+
   return (
-    <div className="course-card" onClick={handleClick} style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+    <div className="course-card" onClick={handleClick} style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', cursor: 'pointer' }}>
       <div className="course-cover" style={{ position: 'relative', height: '130px', width: 'calc(100% + 40px)', marginLeft: '-20px', marginTop: '-20px', marginBottom: '14px', overflow: 'hidden' }}>
         <img src={coverImg} alt={title} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.3s ease' }} className="course-cover-img" />
         <div className="course-cover-overlay" style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.15)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '12px', zIndex: 1 }}>
@@ -38,15 +37,13 @@ const CourseCard = ({ title, topics, meta, badges, thumb }) => {
         ))}
       </ul>
       <div className="course-meta">{meta}</div>
-      <button
+      <a
+        href={url}
         className="btn btn-blue course-watch-btn"
-        onClick={(e) => {
-          e.stopPropagation();
-          handleClick();
-        }}
+        onClick={(e) => e.stopPropagation()}
       >
         Watch Free Course <span>→</span>
-      </button>
+      </a>
     </div>
   );
 };
